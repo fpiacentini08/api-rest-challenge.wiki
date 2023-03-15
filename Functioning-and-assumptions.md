@@ -10,7 +10,7 @@ This endpoint receives two numbers as input.
 
 Then the api consumes an external webserver to get a percentage in response.
 
-Then the api will use that percentage to add the two numbers and then apply the percentage increase.
+Then the api will use that percentage to add the two numbers and then apply the percentage increase and return the result.
 
 For example, if the api receives 5 and 5 and the percentage is 10%, then the result will be: 
 
@@ -50,5 +50,50 @@ Response status: 503 SERVICE_UNAVAILABLE
 }
 ```
 
+The request and the response of every successful call to the POST /challenge api will be saved in a database in an async manner.
+
 - The service will not accept incoming negative numbers to add.
 - The percentage to be applied to the add calculation will be an integer between 0 and 100.
+
+# GET /challenge
+
+This endpoint returns the history of every successful api call made to POST /challenge.
+
+The endpoint receives two parameters: 
+
+- PageSize: an integer number greater than zero and less or equal to 1000.
+- PageNumber: a positive integer number or zero
+
+The consumer can use these parameters to paginate the responses.
+
+Example curl:
+```
+Request:
+curl --location 'http://localhost:8080/challenge?pageNumber=0&pageSize=20'
+
+Response:
+Status code 200 OK
+
+{
+    "content": [
+        {
+            "id": "1",
+            "data": "{\"request\":{\"firstNumber\":33,\"secondNumber\":4},\"response\":{\"value\":54.02}}",
+            "createdAt": "2023-03-15T00:03:42.649261"
+        },
+        {
+            "id": "2",
+            "data": "{\"request\":{\"firstNumber\":33,\"secondNumber\":4},\"response\":{\"value\":54.02}}",
+            "createdAt": "2023-03-15T00:03:43.542777"
+        },
+        {
+            "id": "3",
+            "data": "{\"request\":{\"firstNumber\":33,\"secondNumber\":7},\"response\":{\"value\":58.4}}",
+            "createdAt": "2023-03-15T00:03:47.955021"
+        }
+    ],
+    "totalElements": 3,
+    "pageNumber": 0,
+    "pageSize": 20
+}
+```
