@@ -22,3 +22,7 @@ docker pull piacentini08/api-rest-challenge:latest
 ```
 
 The docker images can also be locally built and published using [this script](https://github.com/fpiacentini08/api-rest-challenge/blob/main/scripts/buildAndPushDockerFiles.sh).
+
+```
+./scripts/buildAndPushDockerFiles.sh
+```
