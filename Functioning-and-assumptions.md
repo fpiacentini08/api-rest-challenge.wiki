@@ -36,21 +36,7 @@ Response:
 {"value":11}
 ```
 
-The service has a cache in memory to save the last percentage coming from external webserver and uses that value to make calculations for 30 minutes.
-
-After 30 minutes, the api will consume the external service again and will update the cached percentage with the new value.
-
-If no response comes from the external service, the last cached value will still be used.
-
-If no cached value at all, the service will fail with 503. Example:
-
-```
-Response status: 503 SERVICE_UNAVAILABLE
-{
-    "timestamp": "2023-03-14T23:59:16.130819026",
-    "message": "The request cannot be processed right now because no percentage is available to execute the calculations. Please, try again later."
-}
-```
+The service has a [cache in memory](https://github.com/fpiacentini08/api-rest-challenge/wiki/Percentage-cache) to save the last percentage coming from external webserver.
 
 The request and the response of every successful call to the POST /challenge api will be saved in a database in an async manner.
 
