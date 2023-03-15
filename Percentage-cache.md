@@ -10,4 +10,12 @@ If the api call to the external service fails, up to two consecutive retries wil
 
 If this still fails, the cached value will be used even though more than 30 minutes have passed.
 
-If no cached value is present, then the api will respond an error.
+If no cached value is present, then the api will respond an error like the following:
+
+```
+Response status: 503 SERVICE_UNAVAILABLE
+{
+    "timestamp": "2023-03-14T23:59:16.130819026",
+    "message": "The request cannot be processed right now because no percentage is available to execute the calculations. Please, try again later."
+}
+```
