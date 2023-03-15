@@ -2,6 +2,8 @@ This api has been created based on the requirements from a challenge.
 
 The api has been implemented using SpringBoot 3.0.4 and Java 17.
 
+The api has a [Rate Limiting](https://github.com/fpiacentini08/api-rest-challenge/wiki/Rate-limit) feature included. 
+
 The api exposes two endpoints:
 
 ## POST /challenge
@@ -51,6 +53,8 @@ Response status: 503 SERVICE_UNAVAILABLE
 ```
 
 The request and the response of every successful call to the POST /challenge api will be saved in a database in an async manner.
+
+This data is stored in a postgres 15.2 database.
 
 - The service will not accept incoming negative numbers to add.
 - The percentage to be applied to the add calculation will be an integer between 0 and 100.
